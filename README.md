@@ -130,3 +130,8 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## Since we use Mise, in order to use the nest cli you must do the following:
+
+## Mise
+- mise exec -- nest new myNewProjectName --package-manager npm/bun/yum --skip-install
+
