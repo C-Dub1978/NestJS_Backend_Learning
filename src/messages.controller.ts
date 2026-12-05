@@ -14,11 +14,9 @@ export class MessagesController {
   getMessages(): Promise<string[]> {
     return this.messagesService.findAll();
   }
- 
+
   @Post()
-  createMessage(
-    @Body() body: CreateMessageDto
-  ): Promise<void> {
+  createMessage(@Body() body: CreateMessageDto): Promise<void> {
     console.log('Body passed: ', body);
     // Pipes are made avaialble to transform inbound data.We can use default pipes that ship with NestJS, or we can create our own pipes!
     return this.messagesService.create(body.content);
