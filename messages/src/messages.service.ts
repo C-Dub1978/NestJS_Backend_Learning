@@ -14,7 +14,7 @@ export class MessagesService {
         return this.messagesRepository.findAll();
     }  
 
-    create(content: string): Promise<Message> {
+    create(content: string): Promise<Message | null> {
         return this.messagesRepository.create(content);
     }
 }
