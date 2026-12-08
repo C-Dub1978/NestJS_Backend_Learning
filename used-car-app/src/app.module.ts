@@ -1,0 +1,22 @@
+import { AppController } from './app.controller.js';
+import { Module } from '@nestjs/common';
+import { UsersModule } from './users/users.module.js';
+import { ReportsModule } from './reports/reports.module.js';
+import { AppService } from './app.service.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { UserEntity } from './users/user.entity.js';
+import { ReportEntity } from './reports/report.entity.js';
+
+
+@Module({
+  imports: [ UsersModule, ReportsModule, TypeOrmModule.forRoot({
+    type: 'better-sqlite3',
+    database: 'db.sqlite',
+    entities: [UserEntity, ReportEntity],
+    synchronize: true
+  })],
+  controllers: [AppController],
+  providers: [AppService],
+  exports: [TypeOrmModule]
+})
+export class AppModule {}
