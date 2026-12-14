@@ -13,7 +13,7 @@ import { ReportEntity } from './reports/report.entity.js';
     type: 'better-sqlite3',
     database: 'db.sqlite',
     entities: [UserEntity, ReportEntity],
-    synchronize: true
+    synchronize: true // ONLY FOR DEVELOPMENT BECAUSE THIS RISKS MESSING UP DATA IN PROD. FOR PROD, YOU WILL WRITE MIGRATIONJ SCRIPTS INSTEAD!
   })],
   controllers: [AppController],
   providers: [AppService],
