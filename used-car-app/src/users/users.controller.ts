@@ -9,9 +9,10 @@ export class UsersController {
     @Post('signup')
     async createUser(
         @Body() body: CreateUserDto
-    ): Promise<CreateUserDto | null> {
+    ) {
         console.log('Body passed to POST for user signup: ', body);
-        return this.usersService.create(body);
+        const { email, password } = body;
+        return this.usersService.create(email, password);
     }
 
     @Get(':id')
